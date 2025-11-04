@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    
+    --background: 240 20% 98%;
+    --foreground: 260 40% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 260 40% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 260 40% 15%;
+
+    --primary: 260 80% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 280 90% 65%;
+
+    --secondary: 200 85% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 240 10% 90%;
+    --muted-foreground: 260 15% 50%;
+
+    --accent: 180 75% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 15% 88%;
+    --input: 240 15% 92%;
+    --ring: 260 80% 55%;
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(260 80% 55%), hsl(280 90% 65%));
+    --gradient-wheel: linear-gradient(180deg, hsl(240 25% 99%), hsl(240 20% 96%));
+    --shadow-soft: 0 4px 20px -2px hsl(260 80% 55% / 0.15);
+    --shadow-hover: 0 8px 30px -4px hsl(260 80% 55% / 0.25);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Ocean theme */
+  [data-palette="ocean"] {
+    --primary: 200 90% 50%;
+    --primary-glow: 190 85% 60%;
+    --secondary: 210 80% 55%;
+    --accent: 180 75% 55%;
+    --gradient-primary: linear-gradient(135deg, hsl(200 90% 50%), hsl(190 85% 60%));
+  }
+
+  /* Sunset theme */
+  [data-palette="sunset"] {
+    --primary: 25 95% 55%;
+    --primary-glow: 15 90% 60%;
+    --secondary: 340 85% 60%;
+    --accent: 50 95% 55%;
+    --gradient-primary: linear-gradient(135deg, hsl(25 95% 55%), hsl(340 85% 60%));
+  }
+
+  /* Forest theme */
+  [data-palette="forest"] {
+    --primary: 140 70% 45%;
+    --primary-glow: 150 65% 50%;
+    --secondary: 90 60% 50%;
+    --accent: 170 60% 45%;
+    --gradient-primary: linear-gradient(135deg, hsl(140 70% 45%), hsl(150 65% 50%));
+  }
+
+  /* Neon theme */
+  [data-palette="neon"] {
+    --primary: 320 85% 60%;
+    --primary-glow: 280 90% 65%;
+    --secondary: 200 85% 60%;
+    --accent: 60 90% 55%;
+    --gradient-primary: linear-gradient(135deg, hsl(320 85% 60%), hsl(280 90% 65%));
+  }
+
+  .dark {
+    --background: 260 35% 8%;
+    --foreground: 240 20% 95%;
+
+    --card: 260 30% 12%;
+    --card-foreground: 240 20% 95%;
+
+    --popover: 260 30% 12%;
+    --popover-foreground: 240 20% 95%;
+
+    --primary: 280 90% 65%;
+    --primary-foreground: 260 35% 8%;
+    --primary-glow: 260 80% 55%;
+
+    --secondary: 200 85% 55%;
+    --secondary-foreground: 260 35% 8%;
+
+    --muted: 260 25% 18%;
+    --muted-foreground: 240 15% 65%;
+
+    --accent: 180 75% 60%;
+    --accent-foreground: 260 35% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 240 20% 95%;
+
+    --border: 260 25% 20%;
+    --input: 260 25% 18%;
+    --ring: 280 90% 65%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(280 90% 65%), hsl(260 80% 55%));
+    --gradient-wheel: linear-gradient(180deg, hsl(260 30% 14%), hsl(260 30% 10%));
+    --shadow-soft: 0 4px 20px -2px hsl(280 90% 65% / 0.2);
+    --shadow-hover: 0 8px 30px -4px hsl(280 90% 65% / 0.3);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark[data-palette="ocean"] {
+    --primary: 200 80% 55%;
+    --primary-glow: 190 75% 60%;
+    --gradient-primary: linear-gradient(135deg, hsl(200 80% 55%), hsl(190 75% 60%));
+  }
+
+  .dark[data-palette="sunset"] {
+    --primary: 25 85% 60%;
+    --primary-glow: 15 80% 65%;
+    --gradient-primary: linear-gradient(135deg, hsl(25 85% 60%), hsl(340 75% 65%));
+  }
+
+  .dark[data-palette="forest"] {
+    --primary: 140 60% 50%;
+    --primary-glow: 150 55% 55%;
+    --gradient-primary: linear-gradient(135deg, hsl(140 60% 50%), hsl(150 55% 55%));
+  }
+
+  .dark[data-palette="neon"] {
+    --primary: 320 80% 65%;
+    --primary-glow: 280 85% 70%;
+    --gradient-primary: linear-gradient(135deg, hsl(320 80% 65%), hsl(280 85% 70%));
+  }
+  /* Candy theme */
+[data-palette="candy"] {
+  --primary: 330 85% 70%;
+  --primary-glow: 340 90% 75%;
+  --secondary: 300 80% 65%;
+  --accent: 25 95% 70%;
+  --gradient-primary: linear-gradient(135deg, hsl(330 85% 70%), hsl(340 90% 75%));
+}
+
+.dark[data-palette="candy"] {
+  --primary: 330 75% 60%;
+  --primary-glow: 340 80% 65%;
+  --gradient-primary: linear-gradient(135deg, hsl(330 75% 60%), hsl(340 80% 65%));
+}
+
+/* Lava theme */
+[data-palette="lava"] {
+  --primary: 10 90% 55%;
+  --primary-glow: 5 85% 60%;
+  --secondary: 20 85% 50%;
+  --accent: 40 95% 55%;
+  --gradient-primary: linear-gradient(135deg, hsl(10 90% 55%), hsl(5 85% 60%));
+}
+
+.dark[data-palette="lava"] {
+  --primary: 10 80% 50%;
+  --primary-glow: 5 75% 55%;
+  --gradient-primary: linear-gradient(135deg, hsl(10 80% 50%), hsl(5 75% 55%));
+}
+
+/* Twilight theme */
+[data-palette="twilight"] {
+  --primary: 260 70% 60%;
+  --primary-glow: 270 75% 65%;
+  --secondary: 280 60% 55%;
+  --accent: 200 80% 60%;
+  --gradient-primary: linear-gradient(135deg, hsl(260 70% 60%), hsl(270 75% 65%));
+}
+
+.dark[data-palette="twilight"] {
+  --primary: 260 60% 50%;
+  --primary-glow: 270 65% 55%;
+  --gradient-primary: linear-gradient(135deg, hsl(260 60% 50%), hsl(270 65% 55%));
+}
+
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+@layer utilities {
+  /* Item hover effect using current theme's primary glow */
+  .item-hover {
+    transition: var(--transition-smooth);
+  }
+
+  .item-hover:hover {
+    background-color: hsl(var(--primary-glow));
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-hover);
+  }
+}
+
+@layer utilities {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}
+/* Custom scrollbar */
+@layer utilities {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: var(--radius);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: var(--radius);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary-glow));
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary)) hsl(var(--muted));
+  }
+}
